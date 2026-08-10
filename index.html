@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080808" />
+  <title>English 6 | Ms Tuyet Mai FTU</title>
+
+  <style>
+    :root {
+      --bg: #080808;
+      --bg-2: #111111;
+      --card: rgba(22, 22, 22, 0.96);
+      --card-2: rgba(16, 16, 16, 0.98);
+      --line: rgba(255, 255, 255, 0.08);
+
+      --text: #fffdf5;
+      --muted: #b9b1a0;
+
+      --yellow: #facc15;
+      --yellow-2: #fde047;
+      --gold: #f59e0b;
+      --soft-gold: #fffbeb;
+
+      --shadow: rgba(250, 204, 21, 0.15);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family:
+        Inter,
+        Arial,
+        Helvetica,
+        sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(250, 204, 21, 0.13), transparent 25%),
+        radial-gradient(circle at 90% 20%, rgba(245, 158, 11, 0.1), transparent 28%),
+        radial-gradient(circle at 50% 100%, rgba(250, 204, 21, 0.07), transparent 25%),
+        linear-gradient(180deg, #060606 0%, #0b0b0b 100%);
+      overflow-x: hidden;
+    }
+
+    .bg-glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(95px);
+      pointer-events: none;
+      opacity: 0.22;
+      z-index: -1;
+    }
+
+    .glow-1 {
+      width: 280px;
+      height: 280px;
+      background: #facc15;
+      top: 5%;
+      left: -90px;
+    }
+
+    .glow-2 {
+      width: 330px;
+      height: 330px;
+      background: #f59e0b;
+      right: -120px;
+      top: 48%;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 74px 20px 60px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.08));
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 620px;
+      height: 620px;
+      left: 50%;
+      top: -410px;
+      transform: translateX(-50%);
+      background:
+        radial-gradient(circle, rgba(250, 204, 21, 0.22), transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      width: 100%;
+      max-width: 920px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      background: rgba(250, 204, 21, 0.08);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.5);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.55);
+      }
+      70% {
+        box-shadow: 0 0 0 11px rgba(250, 204, 21, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(250, 204, 21, 0);
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 86px);
+      line-height: 0.95;
+      font-weight: 950;
+      letter-spacing: -3px;
+      margin-bottom: 18px;
+      background: linear-gradient(120deg, #fffef7 12%, #fde68a 45%, #facc15 75%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 30px rgba(250, 204, 21, 0.06);
+    }
+
+    .hero-subtitle {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.75;
+      color: #d6cfbf;
+    }
+
+    .author {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      margin-top: 26px;
+      padding: 10px 16px 10px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: #fff8dd;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .author-icon {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #161616;
+      font-weight: 900;
+      box-shadow: 0 8px 22px rgba(250, 204, 21, 0.28);
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+      padding: 58px 0 72px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-heading span {
+      display: block;
+      color: #fde047;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(25px, 4vw, 36px);
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+      color: #fffbea;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .unit {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 485px;
+      padding: 1px;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(145deg, rgba(250, 204, 21, 0.22), rgba(255, 255, 255, 0.03));
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .unit:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 26px 60px rgba(0,0,0,0.42);
+    }
+
+    .unit-inner {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 25px;
+      border-radius: calc(var(--radius) - 1px);
+      background:
+        linear-gradient(160deg, rgba(18, 18, 18, 0.98), rgba(8, 8, 8, 0.98));
+    }
+
+    .unit-number {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .number {
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      font-size: 18px;
+      font-weight: 900;
+      background:
+        linear-gradient(135deg, rgba(250, 204, 21, 0.24), rgba(245, 158, 11, 0.22));
+      border: 1px solid rgba(250, 204, 21, 0.24);
+      color: #fff4c2;
+    }
+
+    .status {
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .available {
+      color: #fff1a8;
+      background: rgba(250, 204, 21, 0.09);
+      border: 1px solid rgba(250, 204, 21, 0.2);
+    }
+
+    .coming {
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+
+    .unit-label {
+      color: #9f9684;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .unit h3 {
+      min-height: 58px;
+      font-size: 25px;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+      color: #fffdf4;
+    }
+
+    .unit-description {
+      min-height: 46px;
+      color: #b7ae9a;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .parts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .parts a {
+      position: relative;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 13px;
+      color: #fffdf6;
+      text-decoration: none;
+      border-radius: 13px;
+      border: 1px solid rgba(250, 204, 21, 0.12);
+      background: rgba(255, 255, 255, 0.045);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: 0.6px;
+      transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .parts a::after {
+      content: "→";
+      color: var(--yellow);
+      font-size: 16px;
+      transition: transform 0.2s ease;
+    }
+
+    .parts a:hover {
+      transform: translateY(-2px);
+      background:
+        linear-gradient(135deg, rgba(250, 204, 21, 0.14), rgba(245, 158, 11, 0.1));
+      border-color: rgba(250, 204, 21, 0.35);
+      box-shadow: 0 10px 24px rgba(250, 204, 21, 0.08);
+    }
+
+    .parts a:hover::after {
+      transform: translateX(4px);
+    }
+
+    .soon-area {
+      flex: 1;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-radius: 18px;
+      border: 1px dashed rgba(250, 204, 21, 0.25);
+      background:
+        linear-gradient(145deg, rgba(250, 204, 21, 0.05), rgba(245, 158, 11, 0.03));
+    }
+
+    .soon-icon {
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 15px;
+      border-radius: 20px;
+      font-size: 25px;
+      background:
+        linear-gradient(135deg, rgba(250, 204, 21, 0.18), rgba(245, 158, 11, 0.16));
+      border: 1px solid rgba(250, 204, 21, 0.2);
+      color: #fde68a;
+    }
+
+    .soon-area strong {
+      font-size: 14px;
+      margin-bottom: 7px;
+      color: #fff4c2;
+    }
+
+    .soon-area p {
+      color: #aa9f89;
+      font-size: 11px;
+      line-height: 1.6;
+      max-width: 220px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      background: rgba(0,0,0,0.5);
+      padding: 34px 20px;
+      text-align: center;
+    }
+
+    .footer-title {
+      color: #fff7d6;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 7px;
+    }
+
+    .footer-author {
+      color: #c2b79c;
+      font-size: 12px;
+    }
+
+    .footer-author strong {
+      color: #fde68a;
+    }
+
+    .copyright {
+      margin-top: 12px;
+      color: #7a725f;
+      font-size: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .units-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .unit {
+        min-height: 470px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .hero {
+        min-height: 345px;
+        padding: 60px 18px 45px;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .container {
+        width: 91%;
+        padding-top: 42px;
+      }
+
+      .units-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+      }
+
+      .unit {
+        min-height: auto;
+      }
+
+      .unit-inner {
+        padding: 21px;
+      }
+
+      .unit h3,
+      .unit-description {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .parts {
+        grid-template-columns: 1fr;
+      }
+
+      .parts a {
+        min-height: 50px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <header class="hero">
+    <div class="hero-content">
+      <div class="top-badge">
+        <span class="pulse-dot"></span>
+        INTERACTIVE ENGLISH LEARNING
+      </div>
+
+      <h1>ENGLISH 6</h1>
+
+      <p class="hero-subtitle">
+        A lively and engaging learning space designed to help students
+        practise English with confidence through interactive lessons,
+        clear structure and attractive activities.
+      </p>
+
+      <div class="author">
+        <div class="author-icon">M</div>
+        Created by <strong>Ms Tuyet Mai FTU</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="section-heading">
+      <span>Choose your lesson</span>
+      <h2>Explore the Units</h2>
+      <p>Select a unit and start learning with interactive practice.</p>
+    </div>
+
+    <div class="units-grid">
+
+      <!-- UNIT 1 -->
+      <article class="unit">
+        <div class="unit-inner">
+
+          <div class="unit-number">
+            <div class="number">01</div>
+            <div class="status available">Available</div>
+          </div>
+
+          <div class="unit-label">UNIT 1</div>
+
+          <h3>MY NEW SCHOOL</h3>
+
+          <p class="unit-description">
+            Learn and practise English through familiar school topics,
+            classroom language and everyday student life.
+          </p>
+
+          <div class="parts">
+            <a href="https://msmaienglish.github.io/english-6-unit-1-lcs-1/">PART 1</a>
+            <a href="https://msmaienglish.github.io/english-6-unit-1-lcs-p2/">PART 2</a>
+            <a href="https://msmaienglish.github.io/english-6-unit-1-lcs-p3/">PART 3</a>
+            <a href="https://msmaienglish.github.io/english-6-unit-1-lcs-p1/">PART 4</a>
+            <a href="https://msmaienglish.github.io/english-6-unit-1-lcs-p5/">PART 5</a>
+            <a href="https://msmaienglish.github.io/english-6-unit-1-lcs-p6/">PART 6</a>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- UNIT 2 -->
+      <article class="unit">
+        <div class="unit-inner">
+
+          <div class="unit-number">
+            <div class="number">02</div>
+            <div class="status available">Available</div>
+          </div>
+
+          <div class="unit-label">UNIT 2</div>
+
+          <h3>MY HOUSE</h3>
+
+          <p class="unit-description">
+            Explore vocabulary and communication related to houses,
+            rooms, furniture and home activities.
+          </p>
+
+          <div class="parts">
+            <a href="https://msmaienglish.github.io/english-unit-2-lcs-p1/">PART 1</a>
+            <a href="https://msmaienglish.github.io/english-6-unit-2-lcs-p2/">PART 2</a>
+            <a href="https://msmaienglish.github.io/english-6-unit-2-lcs-p3/">PART 3</a>
+            <a href="https://msmaienglish.github.io/english-6-unit-2-lcs-p4/">PART 4</a>
+            <a href="https://msmaienglish.github.io/english-6-unit-2-lcs-p5/">PART 5</a>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- UNIT 3 -->
+      <article class="unit">
+        <div class="unit-inner">
+
+          <div class="unit-number">
+            <div class="number">03</div>
+            <div class="status coming">Coming Soon</div>
+          </div>
+
+          <div class="unit-label">UNIT 3</div>
+
+          <h3>NEW UNIT</h3>
+
+          <p class="unit-description">
+            More exciting interactive English lessons will be added here soon.
+          </p>
+
+          <div class="soon-area">
+            <div class="soon-icon">✦</div>
+            <strong>COMING SOON</strong>
+            <p>
+              New lessons and interactive practice
+              will be updated here for students.
+            </p>
+          </div>
+
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-title">
+      ENGLISH 6 • INTERACTIVE LEARNING MATERIALS
+    </div>
+
+    <div class="footer-author">
+      Designed & Created by <strong>Ms Tuyet Mai FTU</strong>
+    </div>
+
+    <div class="copyright">
+      © 2026 Ms Tuyet Mai FTU • All Rights Reserved
+    </div>
+  </footer>
+
+</body>
+</html>
